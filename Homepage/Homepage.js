@@ -19,6 +19,7 @@ window.LocaleCreator.initializeNavScribbles();
       const depth = (index - current + cards.length) % cards.length;
       card.dataset.depth = depth;
       card.setAttribute("aria-hidden", String(depth !== 0));
+      card.inert = depth !== 0;
     });
 
     const card = cards[current];

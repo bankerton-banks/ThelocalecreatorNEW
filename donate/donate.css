@@ -17,7 +17,6 @@ body {
   width: 100%;
   min-height: 100vh;
   margin: 0 auto;
-  padding: 1rem 1.5rem 2rem;
   background: var(--donate-bg);
 }
 
@@ -37,6 +36,7 @@ body {
   align-items: center;
   justify-content: space-between;
   width: 182px;
+  flex-shrink: 0;
   height: 41px;
   padding: 5px 1px 5px 10px;
   background-color: var(--donate-web-pink);
@@ -49,25 +49,8 @@ body {
   line-height: 40px;
   letter-spacing: -1.68px;
   text-decoration: none;
-  transition: color 180ms ease;
 }
 
-.donate-button:hover,
-.donate-button:focus-visible {
-  background-color: var(--donate-web-pink);
-  border: 2px solid var(--donate-web-pink);
-  color: #fff;
-}
-
-.donate-button:hover .donate-button-circle,
-.donate-button:focus-visible .donate-button-circle {
-  background-color: #fff;
-}
-
-.donate-button:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 4px;
-}
 
 .donate-button-circle {
   display: flex;
@@ -79,9 +62,6 @@ body {
   border-radius: 50%;
   background-color: var(--donate-bg);
   color: var(--donate-web-pink);
-  transition:
-    background-color 180ms ease,
-    color 180ms ease;
 }
 
 .content {
@@ -91,7 +71,7 @@ body {
 .content h1 {
   margin: 0;
   color: var(--donate-web-pink);
-  font-size: 128px;
+  font-size: var(--page-title-size);
   font-weight: 500;
   line-height: 0.95;
   letter-spacing: -0.06em;
@@ -99,22 +79,34 @@ body {
 }
 
 .donate-content p {
-  width: 972px;
+  width: 100%;
+  max-width: 972px;
   margin: 0;
   color: var(--donate-blue);
-  font-size: 48px;
+  font-size: clamp(1.5rem, 4vw, 48px);
   font-style: normal;
   font-weight: 400;
-  line-height: 45px;
-  letter-spacing: -2.4px;
+  line-height: 1.1;
+  letter-spacing: -0.05em;
 }
 
 @media (max-width: 700px) {
-  .page-shell {
-    padding: 0.8rem 1rem 1.5rem;
+  .heading-row {
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .heading-row .donate-button {
+    margin: 0;
   }
 
   .content {
     padding-top: 2rem;
   }
+}
+
+@media (max-width: 700px) {
+  .heading-row .donate-button { width: 100%; min-height: 56px; padding: 0.4rem 0.5rem 0.4rem 1.25rem; }
+  .donate-content p { font-size: var(--intro-size); line-height: 1.45; letter-spacing: -0.03em; }
 }

@@ -18,7 +18,6 @@ body {
   width: 100%;
   min-height: 100vh;
   margin: 0 auto;
-  padding: 1rem 1.5rem 2rem;
   background: var(--issues-bg);
 }
 
@@ -46,7 +45,7 @@ body {
 .page-title {
   margin: 0;
   color: var(--issues-web-pink);
-  font-size: 128px;
+  font-size: var(--page-title-size);
   font-weight: 500;
   line-height: 0.95;
   letter-spacing: -0.06em;
@@ -304,9 +303,6 @@ body:has(.lightbox[open]) {
 }
 
 @media (max-width: 700px) {
-  .page-shell {
-    padding: 0.8rem 1rem 1.5rem;
-  }
 
   .content {
     padding-top: 2rem;
@@ -327,4 +323,21 @@ body:has(.lightbox[open]) {
   .lightbox-next:hover {
     transform: none;
   }
+}
+
+@media (max-width: 700px) {
+  .editorial-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lightbox-img { max-height: 70svh; }
+  .lightbox-prev img, .lightbox-next img { width: 3rem; }
+}
+
+@media (max-width: 700px) {
+  .heading-row { gap: 1.25rem; margin-bottom: 1.5rem; }
+  .issue-thumbnails { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+  .issue-thumb { width: 100%; height: auto; min-height: 76px; padding: 0.75rem 0.25rem; border: 1px solid var(--issues-blue); border-radius: 0.5rem; }
+  .issue-thumb.is-selected { border-color: var(--issues-web-pink); background: rgba(255, 54, 185, 0.1); }
+  .issue-heading { font-size: 1rem; }
+  .issue-season { font-size: 0.875rem; }
+  .thumb-scribble { display: none; }
+  .editorial-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
 }

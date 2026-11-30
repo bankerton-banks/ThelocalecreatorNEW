@@ -124,3 +124,52 @@ window.LocaleCreator.initializeNavScribbles =
       link.addEventListener("blur", hideScribble);
     });
   };
+
+// Use a disclosure button on mobile; desktop keeps the full navigation.
+(() => {
+  const header = document.querySelector('.site-header');
+  const nav = header?.querySelector('.site-nav');
+  if (!nav) return;
+  const mobile = window.matchMedia('(max-width: 700px)');
+  nav.id = nav.id || 'main-navigation';
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'nav-toggle';
+  button.setAttribute('aria-controls', nav.id);
+  button.innerHTML = '<span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>';
+  const backdrop = document.createElement('div');
+  backdrop.className = 'nav-backdrop';
+  backdrop.setAttribute('aria-hidden', 'true');
+  header.append(backdrop);
+  header.insertBefore(button, nav);
+  header.classList.add('has-mobile-menu');
+  function setOpen(open, restoreFocus = false) {
+    header.classList.toggle('is-menu-open', open);
+    button.setAttribute('aria-expanded', String(open));
+    button.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    if (restoreFocus) button.focus();
+  }
+  backdrop.addEventListener('click', () => setOpen(false, true));
+  header.addEventListener('focusout', event => {
+    if (event.relatedTarget && !header.contains(event.relatedTarget)) setOpen(false);
+  });
+  button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
+  header.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && mobile.matches && button.getAttribute('aria-expanded') === 'true') {
+      setOpen(false, true);
+    }
+  });
+  nav.addEventListener('click', event => {
+    if (event.target.closest('a') && mobile.matches) setOpen(false);
+  });
+  document.addEventListener('click', event => {
+    if (mobile.matches && !header.contains(event.target)) setOpen(false);
+  });
+  mobile.addEventListener('change', () => {
+    const focusWasInNav = nav.contains(document.activeElement);
+    const focusWasOnToggle = document.activeElement === button;
+    setOpen(false, mobile.matches && focusWasInNav);
+    if (!mobile.matches && focusWasOnToggle) nav.querySelector('a')?.focus();
+  });
+  setOpen(false);
+})();

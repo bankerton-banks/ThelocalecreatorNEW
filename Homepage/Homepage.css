@@ -12,7 +12,6 @@ body {
   height: 100svh;
   min-height: 100svh;
   margin: 0 auto;
-  padding: 0.35rem 1.5rem 1rem;
   background: #fff;
 }
 
@@ -49,8 +48,8 @@ body .page-shell > main {
   align-items: center;
   margin: 0.25rem auto 0;
   overflow-x: clip;
-  width: calc(100% + 3rem);
-  margin-inline: -1.5rem;
+  width: calc(100% + 2 * var(--page-gutter));
+  margin-inline: calc(-1 * var(--page-gutter));
 }
 
 .carousel-controls {
@@ -203,10 +202,6 @@ body .page-shell > main {
     --cover-width: min(calc(100vw / 1.6), max(0px, calc((100cqh - 7.5rem) * 0.75)));
   }
 
-  .page-shell {
-    padding: 0 1rem 1rem;
-  }
-
   .issue-carousel {
     width: calc(100% + 2rem);
     margin-inline: -1rem;
@@ -237,4 +232,20 @@ body .page-shell > main {
 
 .issue-link {
   display: block;
+}
+
+/* Let short mobile viewports scroll instead of collapsing the gallery. */
+@media (max-width: 700px), (max-height: 500px) {
+  .page-shell { height: auto; }
+  body .page-shell > main { flex: 1 0 auto; min-height: 25rem; container-type: normal; }
+  .issues.is-gallery { --cover-width: min(65vw, 20rem); }
+}
+
+@media (max-width: 700px) {
+  .site-header { border-bottom: 1px solid var(--primary-web-pink); }
+  .site-header .site-logo { width: 8rem; }
+  .carousel-controls { gap: 0.75rem; margin-top: 1.25rem; }
+  .carousel-controls button { width: 48px; height: 48px; border: 1px solid currentColor; border-radius: 50%; padding: 0.65rem; }
+  .carousel-controls [data-issue-position] { width: auto; font-size: 0.95rem; letter-spacing: -0.03em; }
+  .issue figcaption { line-height: 1.5; letter-spacing: -0.03em; }
 }
