@@ -49,12 +49,24 @@ body {
   line-height: 40px;
   letter-spacing: -1.68px;
   text-decoration: none;
-  transition: background-color 0.2s ease;
+  transition: color 180ms ease;
 }
 
-.donate-button:hover {
+.donate-button:hover,
+.donate-button:focus-visible {
   background-color: var(--donate-web-pink);
   border: 2px solid var(--donate-web-pink);
+  color: #fff;
+}
+
+.donate-button:hover .donate-button-circle,
+.donate-button:focus-visible .donate-button-circle {
+  background-color: #fff;
+}
+
+.donate-button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
 }
 
 .donate-button-circle {
@@ -68,8 +80,8 @@ body {
   background-color: var(--donate-bg);
   color: var(--donate-web-pink);
   transition:
-    background-color 0.2s ease,
-    color 0.2s ease;
+    background-color 180ms ease,
+    color 180ms ease;
 }
 
 .content {

@@ -160,6 +160,27 @@ body {
   font-weight: 500;
   letter-spacing: -0.06em;
   cursor: default;
+  transition: color 180ms ease;
+}
+
+.submission-button:hover,
+.submission-button:focus-visible {
+  background: #ff36b9;
+  color: #fff;
+}
+
+.submission-button:hover circle,
+.submission-button:focus-visible circle {
+  fill: #fff;
+}
+
+.submission-button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+.submission-button circle {
+  transition: fill 180ms ease;
 }
 
 .submission-button svg {
