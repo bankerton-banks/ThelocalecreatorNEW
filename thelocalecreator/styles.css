@@ -371,7 +371,7 @@ body .page-shell > main {
 }
 
 /* Mobile menu progressively enhances the ordinary navigation links. */
-.mobile-browse-intro { display: none; }
+.mobile-nav-details { display: none; }
 .nav-toggle, .nav-backdrop { display: none; }
 @media (max-width: 700px) {
   .site-header {
@@ -416,39 +416,88 @@ body .page-shell > main {
   }
   .site-header.has-mobile-menu { z-index: 100; }
   .site-header.has-mobile-menu .site-nav {
-    display: none;
-    position: absolute;
-    top: 100%;
-    right: 0;
+    display: flex;
+    position: fixed;
+    inset: 0 0 0 auto;
     z-index: 2;
-    width: min(22rem, 100%);
-    max-height: calc(100svh - 8rem);
+    width: min(85vw, 22rem);
+    height: 100vh;
+    height: 100dvh;
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding: 1rem;
-    background: var(--background-color);
-    border: 1px solid var(--primary-web-pink);
+    padding: max(5.5rem, env(safe-area-inset-top)) 1.5rem max(2rem, env(safe-area-inset-bottom));
+    background: #fff;
+    border-left: 1px solid var(--primary-blue);
+    box-shadow: -12px 0 40px rgb(15 16 38 / 12%);
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform 240ms ease, visibility 240ms;
   }
-  .is-menu-open .nav-toggle { position: relative; z-index: 2; background: var(--background-color); }
+  .site-header.has-mobile-menu .site-nav::before {
+    content: "The Locale Creator";
+    color: var(--primary-blue);
+    font-size: 1rem;
+    padding-bottom: 1.25rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--primary-blue);
+  }
+  .is-menu-open .nav-toggle {
+    position: relative;
+    z-index: 3;
+    background: transparent;
+  }
   .is-menu-open .nav-backdrop {
     display: block;
     position: fixed;
     inset: 0;
     z-index: 1;
-    background: rgb(15 16 38 / 45%);
+    background: rgb(15 16 38 / 35%);
   }
-  .site-header.has-mobile-menu.is-menu-open .site-nav { display: flex; }
+  .site-header.has-mobile-menu.is-menu-open .site-nav {
+    transform: translateX(0);
+    visibility: visible;
+  }
   .site-header .site-nav a {
-    justify-content: flex-end;
-    min-height: 48px;
-    padding: 0.5rem 0.75rem;
-    font-size: 1.5rem;
+    justify-content: flex-start;
+    min-height: 56px;
+    padding: 0.5rem 0;
+    color: var(--primary-web-pink);
+    font-size: 1.75rem;
     letter-spacing: -0.06em;
   }
+  .site-header .site-nav a:hover,
+  .site-header .site-nav a:focus-visible,
+  .site-header .site-nav a[aria-current="page"] { color: var(--primary-blue); }
+  .site-header .site-nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 0.3em; }
   .site-nav .nav-scribble { display: none; }
+  .mobile-nav-details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+    margin-top: auto;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--primary-blue);
+  }
+  .site-header .site-nav .mobile-nav-email {
+    min-height: 44px;
+    padding: 0;
+    font-size: 1rem;
+    letter-spacing: -0.03em;
+    overflow-wrap: anywhere;
+  }
+  .mobile-nav-copyright {
+    margin: 0;
+    color: var(--primary-blue);
+    font-size: 0.8rem;
+    letter-spacing: -0.03em;
+  }
   .site-footer-links { flex-direction: column; gap: 0; }
   .site-footer-links a { display: flex; align-items: center; min-height: 44px; font-size: 0.95rem; }
-  .mobile-browse-intro { display: block; margin: 1.25rem 0; }
-  .mobile-browse-intro h1 { text-align: left; font-size: 2.5rem; color: var(--primary-web-pink); }
-  .mobile-browse-intro p { margin: 0.5rem 0 0; font-size: 1rem; line-height: 1.5; }
+  .site-footer-links a[href^="mailto:"],
+  .site-footer-copyright { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header.has-mobile-menu .site-nav { transition: none; }
 }

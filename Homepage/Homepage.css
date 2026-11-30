@@ -244,6 +244,17 @@ body .page-shell > main {
 @media (max-width: 700px) {
   .site-header { border-bottom: 1px solid var(--primary-web-pink); }
   .site-header .site-logo { width: 8rem; }
+  .issue-carousel {
+    width: 100%;
+    margin-inline: auto;
+  }
+  .issues.is-gallery {
+    --cover-width: min(78vw, 20rem);
+    justify-content: center;
+  }
+  .issues.is-gallery .issue:not([data-depth="0"]) {
+    opacity: 0;
+  }
   .carousel-controls { gap: 0.75rem; margin-top: 1.25rem; }
   .carousel-controls button { width: 48px; height: 48px; border: 1px solid currentColor; border-radius: 50%; padding: 0.65rem; }
   .carousel-controls [data-issue-position] { width: auto; font-size: 0.95rem; letter-spacing: -0.03em; }
