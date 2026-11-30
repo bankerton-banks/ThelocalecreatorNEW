@@ -51,42 +51,12 @@ body {
   overflow: visible;
 }
 
-.floating-shape:nth-child(1) {
+.floating-shape:nth-child(odd) {
   color: #729bd1;
 }
 
-.floating-shape:nth-child(2) {
+.floating-shape:nth-child(even) {
   color: #ff36b9;
-}
-
-.floating-shape:nth-child(3) {
-  color: #f15b3d;
-  width: min(24vw, 42cqh);
-}
-
-.floating-shape:nth-child(4) {
-  color: #ff36b9;
-  width: min(16vw, 28cqh);
-}
-
-.floating-shape:nth-child(5) {
-  color: #729bd1;
-  width: min(20vw, 34cqh);
-}
-
-.floating-shape:nth-child(6) {
-  color: #f15b3d;
-  width: min(14vw, 24cqh);
-}
-
-.floating-shape:nth-child(7) {
-  color: #729bd1;
-  width: min(12vw, 20cqh);
-}
-
-.floating-shape:nth-child(8) {
-  color: #ff36b9;
-  width: min(22vw, 38cqh);
 }
 
 .submit-content {
@@ -223,10 +193,6 @@ body {
 
   .floating-shape {
     width: min(55vw, 16rem);
-  }
-
-  .floating-shape:nth-child(n + 3) {
-    width: min(35vw, 10rem);
   }
 }
 

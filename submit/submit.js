@@ -7,10 +7,8 @@ window.LocaleCreator.initializeNavScribbles();
   const SHAPE_SETTINGS = [
     { start: [0.04, 0.62], velocity: [15, -10], spin: 5 },
     { start: [0.5, 0.88], velocity: [-12, -14], spin: -4 },
-    { start: [0.94, 0.5], velocity: [-17, 11], spin: 6 },
     { start: [0.25, 0.1], velocity: [11, 13], spin: -7 },
     { start: [0.72, 0.15], velocity: [-14, 9], spin: 3 },
-    { start: [0.12, 0.95], velocity: [18, -8], spin: 8 },
     { start: [0.6, 0.45], velocity: [-9, -16], spin: -5 },
     { start: [0.85, 0.9], velocity: [13, 12], spin: 4 },
   ];
