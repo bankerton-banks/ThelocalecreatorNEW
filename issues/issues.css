@@ -32,7 +32,7 @@ body {
   min-width: 0;
   margin: 0;
   color: var(--issues-web-pink);
-  font-size: 28px;
+  font-size: 25px;
   font-weight: 500;
   line-height: 1.05;
   text-align: left;
@@ -76,7 +76,6 @@ body {
 .issue-thumb:hover .issue-heading,
 .issue-thumb:focus-visible .issue-heading {
   opacity: 1;
-  color: var(--issues-blue);
 }
 
 .thumb-scribble {
@@ -135,8 +134,9 @@ body {
 .editorial-grid img {
     display: block;
     width: 100%;
-    height: auto;
-    cursor: pointer; 
+    aspect-ratio: var(--spread-ratio);   /* replaces height: auto */
+    object-fit: cover;
+    cursor: pointer;
 }
 
 .grid-intro {
@@ -150,6 +150,9 @@ body {
   right: 0;
   width: auto;
   height: 100%;
+  aspect-ratio: var(--spread-ratio);
+  object-fit: contain;
+  object-position: right center;
 }
 
 .editorial-grid .cover--back {
