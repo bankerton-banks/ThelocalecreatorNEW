@@ -59,7 +59,7 @@ body {
 }
 
 .content {
-  padding-top: 1.4rem;
+  padding-top: 0.7rem;
 }
 
 .content h1 {
@@ -73,7 +73,7 @@ body {
 }
 
 .team-title {
-  margin: 7rem 0 2.5rem;
+  margin: 4rem 0 2.5rem;
   color: var(--about-pink);
   font-size: 250px;
   font-weight: 500;
@@ -152,7 +152,7 @@ body {
   }
 
   .content {
-    padding-top: 2rem;
+    padding-top: 1.25rem;
   }
 
   .two-column-layout {
@@ -162,7 +162,7 @@ body {
   }
 
   .team-title {
-    margin-top: 4rem;
+    margin-top: 2.5rem;
     margin-bottom: 1.5rem;
     font-size: clamp(4rem, 18vw, 8rem);
   }
