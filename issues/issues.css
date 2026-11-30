@@ -38,6 +38,41 @@ body {
   text-align: left;
 }
 
+.content {
+  padding-top: 1.4rem;
+}
+
+/* Same big pink heading as the Donate page */
+.page-title {
+  margin: 0;
+  color: var(--issues-web-pink);
+  font-size: 128px;
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+  text-align: left;
+}
+
+/* Heading on the left, issue tabs on the right */
+.heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.heading-row .issue-thumbnails {
+  margin: 0;
+}
+
+.issue-season {
+  display: block;
+  margin-top: 4px;
+  font-size: 16px;
+}
+
 .issue-thumbnails {
   display: flex;
   flex-wrap: wrap;
