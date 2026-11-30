@@ -4,7 +4,7 @@ function initializeThumbScribbles() {
   document.querySelectorAll(".issue-thumb").forEach((link) => {
     const scribble = window.LocaleCreator.createScribble({
       label: link.querySelector("img")?.alt || link.getAttribute("href"),
-      viewBox: [118, 120],
+      viewBox: [118, 150],
       radius: [54, 56],
       wobble: [2.5, 2.5],
       squareness: 6,
