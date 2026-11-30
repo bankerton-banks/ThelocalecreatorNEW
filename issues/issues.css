@@ -66,12 +66,6 @@ body {
   margin: 0;
 }
 
-.issue-season {
-  display: block;
-  margin-top: 4px;
-  font-size: 16px;
-}
-
 .issue-thumbnails {
   display: flex;
   flex-wrap: wrap;
@@ -80,63 +74,27 @@ body {
   margin-bottom: 20px;
 }
 
-.issue-thumbnails img {
-  display: block;
-  width: 100px;
-  height: 126px;
-  object-fit: cover;
-}
-
 .issue-thumb {
-  position: relative;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  width: 120px;
-  height: 164px;
+  width: 64px;
+  height: 64px;
+  border: 2px solid var(--issues-web-pink);
+  border-radius: 50%;
+  color: var(--issues-web-pink);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1;
   text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.issue-thumb .issue-heading {
-  opacity: 0.4;
-  transition:
-    opacity 0.2s ease,
-    color 0.2s ease;
-}
-
-.issue-thumb.is-selected .issue-heading,
-.issue-thumb:hover .issue-heading,
-.issue-thumb:focus-visible .issue-heading {
-  opacity: 1;
-}
-
-.thumb-scribble {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  z-index: 1;
-  width: calc(100% + 18px);
-  height: calc(100% + 18px);
-  overflow: visible;
-  transform: translate(-50%, -50%);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.12s ease;
-}
-
-.thumb-scribble.is-active {
-  opacity: 1;
-}
-
-.thumb-scribble path {
-  fill: none;
-  stroke: #ff36b9;
-  stroke-width: 1;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
+.issue-thumb.is-selected,
+.issue-thumb:hover,
+.issue-thumb:focus-visible {
+  background: var(--issues-web-pink);
+  color: var(--issues-bg);
 }
 
 .issue-layout {
@@ -170,7 +128,6 @@ body {
     width: 100%;
     aspect-ratio: var(--spread-ratio);   /* replaces height: auto */
     object-fit: cover;
-    cursor: pointer;
 }
 
 .grid-intro {
@@ -195,149 +152,21 @@ body {
   object-position: left center;
 }
 
-.lightbox {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  max-height: none;
-  margin: 0;
-  padding: 0;
-  border: none;
-  background: transparent;
-}
-
-.lightbox[open] {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.lightbox::backdrop {
-  background: rgba(20, 20, 20, 0.75);
-}
-
-body:has(.lightbox[open]) {
-  overflow: hidden;
-}
-
-.lightbox-img {
-  display: block;
-  width: auto;
-  height: auto;
-  max-width: min(80vw, 1200px);
-  max-height: 80vh;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
-}
-
-.lightbox-btn {
-  position: absolute;
-  padding: 0.5rem;
-  background: none;
-  border: none;
-  cursor: pointer;
-  transition: transform 0.2s ease;
-}
-
-.lightbox-btn svg {
-  display: block;
-  fill: none;
-  stroke: var(--issues-web-pink);
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.lightbox-close {
-  top: 1.5rem;
-  left: 1.5rem;
-}
-
-.lightbox-close:hover {
-  transform: rotate(90deg);
-}
-
-.lightbox-close svg {
-  width: 2.5rem;
-  height: 2.5rem;
-}
-
-.lightbox-prev,
-.lightbox-next {
-  top: 50%;
-  transform: translateY(-50%);
-}
-
-.lightbox-prev {
-  left: 2rem;
-}
-
-.lightbox-next {
-  right: 2rem;
-}
-
-.lightbox-prev:hover {
-  transform: translate(-4px, -50%);
-}
-
-.lightbox-next:hover {
-  transform: translate(4px, -50%);
-}
-
-.lightbox-prev img,
-.lightbox-next img {
-  display: block;
-  width: 6rem;
-  height: auto;
-}
-
-.lightbox-prev img {
-  transform: scaleX(-1);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .thumb-scribble {
-    transition: none;
-  }
-}
-
 @media (max-width: 700px) {
 
   .content {
     padding-top: 2rem;
   }
 
-  .lightbox-img {
-    max-width: 92vw;
-  }
-
-  .lightbox-prev,
-  .lightbox-next {
-    top: auto;
-    bottom: 1.5rem;
-    transform: none;
-  }
-
-  .lightbox-prev:hover,
-  .lightbox-next:hover {
-    transform: none;
-  }
 }
 
 @media (max-width: 700px) {
   .editorial-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .lightbox-img { max-height: 70svh; }
-  .lightbox-prev img, .lightbox-next img { width: 3rem; }
 }
 
 @media (max-width: 700px) {
   .heading-row { gap: 1.25rem; margin-bottom: 1.5rem; }
-  .issue-thumbnails { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
-  .issue-thumb { width: 100%; height: auto; min-height: 76px; padding: 0.75rem 0.25rem; border: 1px solid var(--issues-blue); border-radius: 0.5rem; }
-  .issue-thumb.is-selected { border-color: var(--issues-web-pink); background: rgba(255, 54, 185, 0.1); }
-  .issue-heading { font-size: 1rem; }
-  .issue-season { font-size: 0.875rem; }
-  .thumb-scribble { display: none; }
+  .issue-thumbnails { width: 100%; gap: 0.75rem; }
+  .issue-thumb { width: 56px; height: 56px; }
   .editorial-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
 }

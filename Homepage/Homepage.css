@@ -247,13 +247,19 @@ body .page-shell > main {
   .issue-carousel {
     width: 100%;
     margin-inline: auto;
+    overflow: visible;
   }
-  .issues.is-gallery {
+  .issues.is-vertical-gallery {
     --cover-width: min(78vw, 20rem);
-    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    gap: 2.5rem;
+    overflow: visible;
+    padding: 0;
   }
-  .issues.is-gallery .issue:not([data-depth="0"]) {
-    opacity: 0;
+  .issues.is-vertical-gallery .issue {
+    flex: none;
+    width: var(--cover-width);
   }
   .carousel-controls { gap: 0.75rem; margin-top: 1.25rem; }
   .carousel-controls button { width: 48px; height: 48px; border: 1px solid currentColor; border-radius: 50%; padding: 0.65rem; }

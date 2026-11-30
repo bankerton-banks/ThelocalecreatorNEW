@@ -5,6 +5,17 @@ window.LocaleCreator.initializeNavScribbles();
   const controls = document.querySelector(".carousel-controls");
   if (!track || !controls) return;
 
+  const mobile = window.matchMedia("(max-width: 700px)");
+  if (mobile.matches) {
+    track.classList.add("is-vertical-gallery");
+    track.removeAttribute("tabindex");
+    track.setAttribute(
+      "aria-label",
+      "Magazine issues, newest to oldest.",
+    );
+    return;
+  }
+
   const SWIPE_THRESHOLD = 40;
 
   const cards = Array.from(track.children);
