@@ -36,7 +36,7 @@ window.LocaleCreator.initializeNavScribbles();
     const card = cards[current];
     const title =
       card.querySelector("figcaption")?.textContent || card.textContent.trim();
-    position.textContent = `${title} · ${current + 1} / ${cards.length}`;
+    position.textContent = `${title} \u00b7 ${current + 1} / ${cards.length}`;
   }
 
   function go(direction) {
