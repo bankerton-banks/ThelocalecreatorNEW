@@ -121,8 +121,11 @@ function revealGrid(section) {
 
 function showIssue(issueId, instant = false) {
   const sections = [...document.querySelectorAll(".issue-layout")];
+    const latest = document.querySelector("[data-latest]")?.dataset.latest;
   const target =
-    sections.find((section) => section.id === issueId) || sections[0];
+    sections.find((section) => section.id === issueId) ||
+    sections.find((section) => section.id === latest) ||
+    sections[0];
 
   sections.forEach((section) => {
     section.hidden = section !== target;
