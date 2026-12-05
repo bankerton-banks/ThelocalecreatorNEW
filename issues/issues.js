@@ -106,6 +106,19 @@ function initializeIssueButtons() {
   });
 }
 
+function revealGrid(section) {
+  const grid = section.querySelector(".editorial-grid");
+  if (!grid) return;
+
+  [...grid.children].forEach((item, i) => {
+    item.style.setProperty("--delay", `${i * 0.06}s`); // each image starts 0.06s after the one before
+  });
+
+  grid.classList.remove("is-revealing");
+  void grid.offsetWidth;            // restart the animation
+  grid.classList.add("is-revealing");
+}
+
 function showIssue(issueId, instant = false) {
   const sections = [...document.querySelectorAll(".issue-layout")];
   const target =

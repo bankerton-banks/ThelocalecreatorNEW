@@ -315,6 +315,22 @@ body {
   outline-offset: 2px;
 }
 
+/* Spreads fade in one by one */
+.editorial-grid.is-revealing > * {
+  animation: spread-in 0.5s ease both;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes spread-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Off for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .editorial-grid.is-revealing > * { animation: none; }
+}
+
 @media (max-width: 700px) {
   .content { padding-top: 2rem; }
   .heading-row { gap: 1.25rem; margin-bottom: 1.5rem; }
