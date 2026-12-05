@@ -56,12 +56,18 @@ function initializeIssueButtons() {
     link.append(scribble.element);
 
     function drawScribble() {
+      // hide the selected issue's underline while another issue is hovered
+      document.querySelectorAll(".issue-thumb.is-selected").forEach((other) => {
+        if (other !== link) other.hideScribble?.();
+      });
       if (!scribble.isShown()) scribble.draw();
     }
 
     function hideScribble() {
       if (link.matches(":hover, :focus-visible") || link.classList.contains("is-selected")) return;
       scribble.hide();
+      // bring the selected issue's underline back
+      document.querySelector(".issue-thumb.is-selected")?.showScribble?.();
     }
 
     function markSelected(instant) {
@@ -89,6 +95,8 @@ function initializeIssueButtons() {
 
     link.markSelected = markSelected;
     link.hideScribble = () => scribble.hide();
+
+    link.showScribble = () => { if (!scribble.isShown()) scribble.draw(); };
 
     link.addEventListener("click", selectThumb);
     link.addEventListener("pointerenter", drawScribble);

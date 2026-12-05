@@ -88,18 +88,22 @@ body {
   border: 0;
   color: var(--issues-web-pink);
   font-size: 1.5rem;
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1;
   text-align: left;
   text-decoration: none;
 }
 
-.issue-label,
+.issue-label {
+  width: 1.5em;        /* the "ISSUE #1" column is the same width in every row */
+  flex-shrink: 0;
+}
+
 .issue-season {
   position: relative;
   z-index: 2;
-  opacity: 0.4;
-  transition: opacity 0.2s ease;
+  opacity: 1;
+  transition: opacity 0.5s ease;
 }
 
 .issue-thumb.is-selected .issue-label,
@@ -111,13 +115,13 @@ body {
   opacity: 1;
 }
 
-.issue-thumb.is-selected {
-  color: var(--issues-web-pink);
-}
+.issue-thumb.is-selected { color: var(--issues-blue); }
+.issue-thumbnails:hover .issue-thumb { color: var(--issues-web-pink); }
+.issue-thumbnails .issue-thumb:hover { color: var(--issues-blue); transition: 0.5s;}
 
 .issue-season {
   font-size: inherit;
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1;
 }
 
@@ -144,7 +148,7 @@ body {
 
 .thumb-scribble path {
   fill: none;
-  stroke: currentColor;
+  stroke: var(--issues-blue);
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
