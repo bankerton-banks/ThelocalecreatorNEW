@@ -26,37 +26,56 @@ body {
   justify-content: space-between;
 }
 
-.donate-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 182px;
-  flex-shrink: 0;
-  height: 41px;
-  padding: 5px 1px 5px 10px;
-  background-color: var(--donate-web-pink);
-  border: 2px solid var(--donate-web-pink);
-  border-radius: 200px;
-  color: #0f1026;
-  font-size: 24px;
-  font-style: normal;
-  font-weight: 500;
-  line-height: 40px;
-  letter-spacing: -1.68px;
-  text-decoration: none;
+.donate-action {
+  display: flex;
+  justify-content: flex-start;
 }
 
-
-.donate-button-circle {
-  display: flex;
-  flex-shrink: 0;
+.donate-button {
+  display: inline-flex;
+  align-self: flex-start;
   align-items: center;
-  justify-content: center;
-  width: 37px;
-  height: 39px;
-  border-radius: 50%;
-  background-color: var(--donate-bg);
-  color: var(--donate-web-pink);
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 3.6rem;
+  padding: 0.35rem 0.4rem 0.35rem 1.5rem;
+  border: 0;
+  border-radius: 99px;
+  background: #ff36b9;
+  color: #0f1026;
+  font-size: clamp(1.3rem, 2.2vw, 1.8rem);
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.donate-button svg {
+  width: 2.8rem;
+  height: 2.8rem;
+  flex: none;
+}
+
+/* hover: circle turns white, same as the submit button */
+.donate-button:hover circle,
+.donate-button:focus-visible circle {
+  fill: #fff;
+}
+
+.donate-button circle {
+  transition: fill 180ms ease;
+}
+
+@media (max-width: 700px) {
+  .donate-button { width: 100%; min-height: 56px; }
+}
+
+@media (max-width: 700px) {
+  .donate-button { width: 100%; min-height: 56px; }
+}
+
+@media (max-width: 700px) {
+  .donate-button { width: 100%; min-height: 56px; }
 }
 
 .content {
@@ -78,7 +97,7 @@ body {
   max-width: 972px;
   margin: 0;
   color: var(--donate-blue);
-  font-size: clamp(1.5rem, 4vw, 48px);
+  font-size: var(--intro-size);
   font-style: normal;
   font-weight: 400;
   line-height: 1.1;
