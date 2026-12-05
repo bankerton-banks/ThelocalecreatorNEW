@@ -224,3 +224,36 @@ function initializeSpreadLightbox() {
 }
 
 initializeSpreadLightbox();
+
+function initializeCountdown() {
+  const box = document.querySelector(".countdown");
+  if (!box) return;
+
+  const target = new Date(box.dataset.target).getTime();
+  const units = {
+    hours: box.querySelector('[data-unit="hours"]'),
+    minutes: box.querySelector('[data-unit="minutes"]'),
+    seconds: box.querySelector('[data-unit="seconds"]'),
+  };
+  const pad = (n) => String(n).padStart(2, "0");
+  let timer;
+
+  function tick() {
+    const left = Math.max(0, target - Date.now());   // milliseconds remaining
+    const s = Math.floor(left / 1000);
+
+    units.hours.textContent = pad(Math.floor(s / 3600));
+    units.minutes.textContent = pad(Math.floor((s % 3600) / 60));
+    units.seconds.textContent = pad(s % 60);
+
+    if (left === 0) {
+      clearInterval(timer);
+      box.querySelector(".countdown-label").textContent = "Issue #3 is out!";
+    }
+  }
+
+  tick();                           // show right away
+  timer = setInterval(tick, 1000);  // then update every second
+}
+
+initializeCountdown();
