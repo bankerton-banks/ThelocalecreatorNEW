@@ -56,6 +56,7 @@ body {
 .heading-row {
   display: flex;
   flex-wrap: wrap;
+  flex-direction: column;
   align-items: flex-start;
   justify-content: space-between;
   gap: 24px;
@@ -69,6 +70,7 @@ body {
 .issue-thumbnails {
   display: flex;
   flex-wrap: wrap;
+  flex-direction: column;
   gap: 16px;
   margin-top: 16px;
   margin-bottom: 20px;
@@ -77,18 +79,18 @@ body {
 .issue-thumb {
   position: relative;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.35rem;
-  width: 120px;
-  height: 164px;
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: start;
+  gap: 1.5rem;
+  width: auto;
+  height: auto;
   border: 0;
   color: var(--issues-web-pink);
-  font-size: 1rem;
+  font-size: 1.5rem;
   font-weight: 500;
   line-height: 1;
-  text-align: center;
+  text-align: left;
   text-decoration: none;
 }
 
@@ -110,13 +112,13 @@ body {
 }
 
 .issue-thumb.is-selected {
-  color: var(--issues-blue);
+  color: var(--issues-web-pink);
 }
 
 .issue-season {
-  font-size: 0.875rem;
-  font-weight: 400;
-  line-height: 1.2;
+  font-size: inherit;
+  font-weight: 500;
+  line-height: 1;
 }
 
 .issue-short {
@@ -125,16 +127,15 @@ body {
 
 .thumb-scribble {
   position: absolute;
-  top: 50%;
-  left: 50%;
+  left: -4px;
+  bottom: -12px;
   z-index: 1;
-  width: calc(100% + 18px);
-  height: calc(100% + 18px);
+  width: calc(100% + 8px);
+  height: 6px;
   overflow: visible;
-  transform: translate(-50%, -50%);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.12s ease;
+  transition: opacity 0.08s ease;
 }
 
 .thumb-scribble.is-active {
@@ -143,15 +144,12 @@ body {
 
 .thumb-scribble path {
   fill: none;
-  stroke: var(--issues-web-pink);
-  stroke-width: 1;
+  stroke: currentColor;
+  stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
-}
-
-.issue-thumb.is-selected .thumb-scribble path {
-  stroke: var(--issues-blue);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
 }
 
 .issue-layout {

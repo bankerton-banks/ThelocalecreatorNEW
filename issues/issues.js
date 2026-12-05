@@ -1,16 +1,58 @@
 window.LocaleCreator.initializeNavScribbles();
 
+/* ---------- Hand-drawn underline ---------- */
+function createUnderline(className) {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("class", className);
+  svg.setAttribute("viewBox", "0 0 200 12");
+  svg.setAttribute("preserveAspectRatio", "none");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+
+  const path = document.createElementNS(ns, "path");
+  path.setAttribute("pathLength", "1");
+  svg.append(path);
+
+  let shown = false;
+  const j = (n) => (n + (Math.random() * 3 - 1.5)).toFixed(1);
+
+  // Wavy line across, then a looser stroke back over it
+  function newPath() {
+    return `M2 ${j(8)} C 45 ${j(10)}, 90 ${j(7)}, 140 ${j(6)} S 185 ${j(3)}, 198 ${j(5)} C 160 ${j(3)}, 110 ${j(8)}, 2 ${j(6)}`;
+  }
+
+  return {
+    element: svg,
+    isShown: () => shown,
+    draw() {
+      path.setAttribute("d", newPath());
+      path.style.transition = "none";
+      path.style.strokeDashoffset = "1";
+      svg.classList.add("is-active");
+      path.getBoundingClientRect();
+      path.style.transition = "stroke-dashoffset 0.5s ease-out";
+      path.style.strokeDashoffset = "0";
+      shown = true;
+    },
+    show() {
+      if (!path.getAttribute("d")) path.setAttribute("d", newPath());
+      path.style.transition = "none";
+      path.style.strokeDashoffset = "0";
+      svg.classList.add("is-active");
+      shown = true;
+    },
+    hide() {
+      svg.classList.remove("is-active");
+      shown = false;
+    },
+  };
+}
+
+/* ---------- Issue buttons ---------- */
 function initializeIssueButtons() {
   document.querySelectorAll(".issue-thumb").forEach((link) => {
-    const scribble = window.LocaleCreator.createScribble({
-      label: link.getAttribute("aria-label") || link.getAttribute("href"),
-      viewBox: [118, 150],
-      radius: [54, 56],
-      wobble: [2.5, 2.5],
-      squareness: 6,
-      tiltScale: 0.2,
-      className: "thumb-scribble",
-    });
+    const scribble = createUnderline("thumb-scribble");
     link.append(scribble.element);
 
     function drawScribble() {
