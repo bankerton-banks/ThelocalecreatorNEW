@@ -259,14 +259,14 @@ body {
   top: 0.5rem;
   right: 0.5rem;
   display: grid;
-  width: 44px;
-  height: 44px;
+  width: 64px;          
+  height: 64px;    
   padding: 0;
   place-items: center;
   border: 0;
   background: transparent;
   color: currentColor;
-  font-size: 2rem;
+  font-size: 3.5rem;   
   font-weight: 300;
   line-height: 1;
   cursor: pointer;
@@ -353,7 +353,17 @@ body {
   font-size: clamp(4rem, 15vw, 15rem); 
   font-weight: 500;
   line-height: 1;
-  font-variant-numeric: tabular-nums;  /* stops the numbers jiggling as they change */
+}
+
+.spread-lightbox-nav img {
+  display: block;
+  width: 4rem;     
+  height: auto;
+}
+
+/* Mirror the left arrow so the two face away from each other */
+.spread-lightbox-previous img {
+  transform: scaleX(-1);
 }
 
 @media (max-width: 700px) {

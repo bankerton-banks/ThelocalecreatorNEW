@@ -153,13 +153,13 @@ function initializeSpreadLightbox() {
   previousButton.type = "button";
   previousButton.className = "spread-lightbox-nav spread-lightbox-previous";
   previousButton.setAttribute("aria-label", "Previous spread");
-  previousButton.textContent = "\u2039";
+  previousButton.innerHTML = '<img src="../issues/nav/arrow.png" alt="">';
 
   const nextButton = document.createElement("button");
   nextButton.type = "button";
   nextButton.className = "spread-lightbox-nav spread-lightbox-next";
   nextButton.setAttribute("aria-label", "Next spread");
-  nextButton.textContent = "\u203a";
+  nextButton.innerHTML = '<img src="../issues/nav/arrow.png" alt="">';
 
   const enlargedImage = document.createElement("img");
   dialog.append(closeButton, previousButton, enlargedImage, nextButton);
@@ -218,8 +218,26 @@ function initializeSpreadLightbox() {
       showSpread(currentIndex + 1);
     }
   });
+  // true if the click landed on the visible picture, not the empty space around it
+  function clickIsOnPicture(event) {
+    const box = enlargedImage.getBoundingClientRect();
+    const ratio = enlargedImage.naturalWidth / enlargedImage.naturalHeight;
+    let w = box.width;
+    let h = box.height;
+    if (w / h > ratio) w = h * ratio;   // picture is narrower than its box
+    else h = w / ratio;                 // picture is shorter than its box
+    const left = box.left + (box.width - w) / 2;
+    const top = box.top + (box.height - h) / 2;
+    return (
+      event.clientX >= left && event.clientX <= left + w &&
+      event.clientY >= top && event.clientY <= top + h
+    );
+  }
+
   dialog.addEventListener("click", (event) => {
-    if (event.target === dialog) closeSpread();
+    if (event.target.closest("button")) return;                          // arrows and ×
+    if (event.target === enlargedImage && clickIsOnPicture(event)) return; // the spread itself
+    closeSpread();                                                       // anywhere else
   });
 }
 
