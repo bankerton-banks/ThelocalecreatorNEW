@@ -128,6 +128,8 @@ function showIssue(issueId, instant = false) {
     section.hidden = section !== target;
   });
 
+    revealGrid(target);
+
   const thumb = document.querySelector(`.issue-thumb[href="#${target.id}"]`);
   thumb?.markSelected?.(instant);
 }
